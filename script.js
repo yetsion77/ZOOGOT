@@ -1,4 +1,5 @@
 // Game State
+let currentLevelIndex = 0;
 let currentLevel = null;
 let tiles = []; // Array of objects: { id, word, type ('pair'|'triplet'), groupId, solved }
 let selectedTileIndices = [];
@@ -24,6 +25,8 @@ const feedbackMsg = document.getElementById('feedback-msg');
 const selectedWordsDisplay = document.getElementById('selected-words-display');
 const modalTitle = document.getElementById('modal-title');
 const finalTimeDisplay = document.getElementById('final-time');
+const winTitle = document.querySelector('#win-screen h1');
+const winMsg = document.querySelector('#win-screen p');
 
 // Audio (Optional - placeholders)
 // const soundSuccess = new Audio('success.mp3');
@@ -34,9 +37,23 @@ window.addEventListener('input', () => {
     // Mobile keyboard handling if needed
 });
 
-startBtn.addEventListener('click', startGame);
+startBtn.addEventListener('click', () => {
+    currentLevelIndex = 0;
+    startGame();
+});
 restartBtn.addEventListener('click', startGame);
-playAgainBtn.addEventListener('click', startGame);
+playAgainBtn.addEventListener('click', () => {
+    // Determine if we move to next level or restart array
+    const maxIndex = window.gameLevels.length - 1;
+    if (currentLevelIndex < maxIndex) {
+        currentLevelIndex++;
+        startGame();
+    } else {
+        // Wrapped around or specific end screen? For now loop or just restart
+        currentLevelIndex = 0;
+        startGame();
+    }
+});
 
 function startGame() {
     // Reset state
@@ -52,8 +69,9 @@ function startGame() {
     winScreen.classList.add('hidden');
     gameScreen.classList.remove('hidden');
 
-    // Load Level 1 Data
-    const levelData = window.gameLevels[0];
+    // Load Data based on index
+    if (currentLevelIndex >= window.gameLevels.length) currentLevelIndex = 0;
+    const levelData = window.gameLevels[currentLevelIndex];
     currentLevel = levelData;
 
     // Prepare tiles
@@ -106,7 +124,10 @@ function renderGrid() {
         const btn = document.createElement('button');
         btn.className = 'tile';
         btn.textContent = tile.word;
-        if (tile.solved) btn.classList.add('solved');
+        if (tile.solved) {
+            btn.classList.add('solved');
+            btn.innerHTML = tile.solvedText.replace(tile.answer, `<span class="common-word">${tile.answer}</span>`);
+        }
 
         btn.addEventListener('click', () => handleTileClick(index, btn));
         grid.appendChild(btn);
@@ -289,6 +310,19 @@ function checkWin() {
             gameScreen.classList.add('hidden');
             winScreen.classList.remove('hidden');
             finalTimeDisplay.textContent = timerDisplay.textContent;
+
+            // Setup Next Level Button
+            const maxIndex = window.gameLevels.length - 1;
+            if (currentLevelIndex < maxIndex) {
+                playAgainBtn.textContent = "השלב הבא";
+                winTitle.textContent = "כל הכבוד!";
+                winMsg.textContent = "פתרת את הלוח בהצלחה!";
+            } else {
+                playAgainBtn.textContent = "שחק מההתחלה";
+                winTitle.textContent = "סיימת את המשחק!";
+                winMsg.textContent = "פתרת את כל הלוחות הקיימים.";
+            }
+
         }, 3000); // 3 seconds delay to see the board
     }
 }
