@@ -1,27 +1,30 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>יוצרים קשרים</title>
+    <title>מה הקשר</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <!-- Welcome Screen -->
     <div id="welcome-screen" class="screen active">
-        <h1 class="game-title">יוצרים קשרים</h1>
+        <h1 class="game-title">מה הקשר</h1>
         <div class="instructions-container">
-            <p>ברוכים הבאים!</p>
-            <p>על הלוח מופיעות 9 מילים.</p>
-            <p>ישנם 3 זוגות של מילים שיש להן מילה משותפת, ועוד שלישייה אחת.</p>
+            <p>ברוכים הבאים למשחק "מה הקשר".</p>
+            <p>לפניכם תשע מילים, המורכבות משלושה צמדי מילים ומשלישיית מילים קשורות. לכל זוג (או שלישייה) ישנה מילה
+                משותפת שיוצרת איתן צירוף מילים מוכר. למשל, לצמד המילים "תות" ו"קרב" מתחברת המילה "שדה" ("תות שדה", "שדה
+                קרב").</p>
+            <p>שימו לב - המילים מופיעות בצורתן המדויקת, ואין צורך להוסיף אותיות שימוש.</p>
             <hr>
-            <p class="step">1. מצאו זוג מילים</p>
-            <p class="step">2. גלו את המילה המשותפת</p>
-            <p class="step">3. בסוף - פתרו את השלישייה!</p>
+            <p class="step">יש לפתור בתחילה את שלושת הזוגות, ואז למצוא את המילה המשותפת לשלישייה.</p>
+            <p>הצלחה רבה!</p>
         </div>
         <button id="start-btn" class="primary-btn">התחל משחק</button>
     </div>
@@ -32,7 +35,7 @@
             <div id="timer">00:00</div>
             <button id="restart-btn" class="icon-btn">↻</button>
         </div>
-        
+
         <div class="grid-container" id="grid">
             <!-- Tiles will be generated here -->
         </div>
@@ -66,4 +69,5 @@
     <script src="data.js"></script>
     <script src="script.js"></script>
 </body>
+
 </html>

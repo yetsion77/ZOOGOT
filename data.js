@@ -3,7 +3,7 @@ const gameData = [
   {
     id: 1,
     pairs: [
-      { words: [{ text: "צבע", solvedText: "צבע אדום" }, { text: "אור", solvedText: "אור אדום" }], answer: "אדום" },
+      { words: [{ text: "צבע", solvedText: "צבע אדום" }, { text: "קו", solvedText: "קו אדום" }], answer: "אדום" },
       { words: [{ text: "אש", solvedText: "אש תנור" }, { text: "חימום", solvedText: "תנור חימום" }], answer: "תנור" },
       { words: [{ text: "הרע", solvedText: "עין הרע" }, { text: "ביצת", solvedText: "ביצת עין" }], answer: "עין" }
     ],

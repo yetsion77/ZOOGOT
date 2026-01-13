@@ -230,6 +230,26 @@ function submitGuess() {
 
     // Simple robust check
     if (userGuess === correctAnswer) {
+        // Check for "Triplet before Pairs" rule
+        // We need to know if the CURRENT selection is the triplet.
+        // We can check the type of the selected tiles.
+        // Since we open modal, we have 'selectedTileIndices'.
+        const firstTile = tiles[selectedTileIndices[0]];
+        const isTripletGroup = firstTile.type === 'triplet';
+        const pairsNotDone = solvedCount < 3;
+
+        if (isTripletGroup && pairsNotDone) {
+            // Right word, but wrong time!
+            feedbackMsg.textContent = "יפה, אך יש לפתור את הזוגות לפני השלישייה";
+            feedbackMsg.className = "error"; // Keep error styling or maybe a 'warning' style? User didn't specify, error is fine or I can add warning. Let's keep it simple or use success color for "Nice" part? No, it's blocking proceed. Error color is clearer. Be gentle.
+
+            // Auto close after 2 seconds (giving slightly more time to read the longer message)
+            setTimeout(() => {
+                closeModal();
+            }, 2000);
+            return;
+        }
+
         // Correct!
         handleCorrect();
     } else {
@@ -323,7 +343,7 @@ function checkWin() {
                 winMsg.textContent = "פתרת את כל הלוחות הקיימים.";
             }
 
-        }, 3000); // 3 seconds delay to see the board
+        }, 1500); // 1.5 seconds delay to see the board
     }
 }
 
