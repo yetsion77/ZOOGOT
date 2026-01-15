@@ -3,19 +3,6 @@ const gameData = [
   {
     id: 1,
     pairs: [
-      { words: [{ text: "צבע", solvedText: "צבע אדום" }, { text: "קו", solvedText: "קו אדום" }], answer: "אדום" },
-      { words: [{ text: "אש", solvedText: "אש תנור" }, { text: "חימום", solvedText: "תנור חימום" }], answer: "תנור" },
-      { words: [{ text: "הרע", solvedText: "עין הרע" }, { text: "ביצת", solvedText: "ביצת עין" }], answer: "עין" }
-    ],
-    triplet: {
-      words: [{ text: "סוף", solvedText: "ים סוף" }, { text: "חול", solvedText: "חול ים" }, { text: "מלח", solvedText: "מלח ים" }],
-      answer: "ים"
-    }
-  },
-  // Level 2
-  {
-    id: 2,
-    pairs: [
       // Typo correction: פנתר -> פסנתר (Piano)
       { words: [{ text: "כנף", solvedText: "פסנתר כנף" }, { text: "חשמלי", solvedText: "פסנתר חשמלי" }], answer: "פסנתר" },
       { words: [{ text: "צד", solvedText: "חליל צד" }, { text: "רועים", solvedText: "חליל רועים" }], answer: "חליל" },
@@ -24,6 +11,19 @@ const gameData = [
     triplet: {
       words: [{ text: "שחור", solvedText: "קפה שחור" }, { text: "בוץ", solvedText: "קפה בוץ" }, { text: "בית", solvedText: "בית קפה" }],
       answer: "קפה"
+    }
+  },
+  // Level 2
+  {
+    id: 2,
+    pairs: [
+      { words: [{ text: "צבע", solvedText: "צבע אדום" }, { text: "קו", solvedText: "קו אדום" }], answer: "אדום" },
+      { words: [{ text: "אש", solvedText: "אש תנור" }, { text: "חימום", solvedText: "תנור חימום" }], answer: "תנור" },
+      { words: [{ text: "הרע", solvedText: "עין הרע" }, { text: "ביצת", solvedText: "ביצת עין" }], answer: "עין" }
+    ],
+    triplet: {
+      words: [{ text: "סוף", solvedText: "ים סוף" }, { text: "חול", solvedText: "חול ים" }, { text: "מלח", solvedText: "מלח ים" }],
+      answer: "ים"
     }
   },
   // Level 3
